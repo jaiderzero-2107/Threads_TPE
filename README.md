@@ -173,14 +173,23 @@ Tests: 10.000 lineas (CPU bound)
 Inmediatamente se observa un resultado completamente diferente, conforme se incrementa el numero de threads disponibles, el rendimiento mejora considerablemente. Analizando la mejora del rendimiento utilizando una métrica estándar llamada Speedup, que se calcula como Tiempo(1 thread) / Tiempo(N threads).
 
 1 Thread 43,9621s 1,00x Speedup (base)  100 % Eficiencia
+
 2 Threads 23,5571s 1,87x Speedup 93,5 % Eficiencia
+
 3 Threads 16,6058s 2,65x Speedup 88,3 % Eficiencia
+
 4 Threads 12,6131s 3,48x Speedup 87,0 % Eficiencia
+
 5 Threads 10,5561s 4,17x Speedup 83,4 % Eficiencia
+
 6	Threads 9.2223s	4.77x Speedup	79.5% Eficiencia
+
 7	Threads 8.1734s	5.38x Speedup	76.9% Eficiencia
+
 8	Threads 7.4984s	5.86x Speedup	73.3% Eficiencia
+
 9	Threads 7.4929s	5.87x Speedup	65.2% Eficiencia
+
 10 Threads	7.4792s	5.88x Speedup	58.8% Eficiencia
 
 Observando la tabla, se entiende que:
