@@ -2,11 +2,23 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <tgmath.h>
 
-// Include the windows header for the Sleep() function
-#if defined(_WIN32) || defined(_WIN64)
-#include <windows.h>
-#endif
+// This function is designed to be slow and keep the CPU busy. It simulates a complex, CPU-bound calculation.
+static void perform_heavy_computation(int value, const char* name) {
+
+    volatile double result = 1.0;
+
+    // The number of iterations controls how long this takes.
+    int iterations = 50000 + (value % 10000);
+
+    for (int i = 0; i < iterations; i++) {
+        // Perform some meaningless but computationally intensive work.
+        result *= sin(i) * cos(value);
+        result /= 2.0;
+        result += 1.0;
+    }
+}
 
 
 char* simulate_api_call(int id, int value, const char* name) {
@@ -20,20 +32,10 @@ char* simulate_api_call(int id, int value, const char* name) {
     printf("  }\n");
     printf("}\n\n");*/
 
-    // --- PARALLEL WORK SIMULATION ---
-    //
-    // This is the key change. We add a small, random delay to simulate
-    // a real network call or heavy computation. The delay is in milliseconds.
-    // A random delay between 1 and 10 milliseconds is enough to see the effect.
-    //
-#if defined(_WIN32) || defined(_WIN64)
-    Sleep(1 + rand() % 10); // Windows-specific sleep
-#else
-    // POSIX equivalent for reference
-    // usleep((1 + rand() % 10) * 1000);
-#endif
-    //
-    // --- END OF SIMULATION ---
+    // CPU intensive function to force the process to be CPU - bound
+    perform_heavy_computation(value, name);
+    // --- END OF PARALLEL WORK ---
+
 
     // JSON string to return
     char* json_string = (char*)malloc(256 * sizeof(char));

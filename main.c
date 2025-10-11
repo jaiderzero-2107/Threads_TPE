@@ -14,8 +14,8 @@ HANDLE read_lock;
 HANDLE log_lock;
 
 DWORD WINAPI parallel_function(LPVOID lpParam) {
-    long thread_id = (long)lpParam;
-    printf("[Thread %ld] Starting work.\n", thread_id);
+    const long thread_id = (long)lpParam;
+    // printf("[Thread %ld] Starting work.\n", thread_id);
 
     while (1) {
         DataEntry current_entry;
@@ -35,7 +35,7 @@ DWORD WINAPI parallel_function(LPVOID lpParam) {
         }
 
         // The "API Call"
-        printf("[Thread %ld] Processing ID %d...\n", thread_id, current_entry.id);
+        // printf("[Thread %ld] Processing ID %d...\n", thread_id, current_entry.id);
         char* json_response = simulate_api_call(current_entry.id, current_entry.value, current_entry.name);
 
         if (json_response == NULL) {
@@ -103,12 +103,12 @@ int main(int argc, char *argv[]) {
     }
 
     // --- Parent Process (P0) Execution ---
-    int n;
-    printf("Enter the number of lines to generate in data.txt: ");
-    if (scanf("%d", &n) != 1 || n <= 0) {
-        printf("Invalid input.\n");
-        return 1;
-    }
+    int n = 10000;
+    // printf("Enter the number of lines to generate in data.txt: ");
+    // if (scanf("%d", &n) != 1 || n <= 0) {
+    //     printf("Invalid input.\n");
+    //     return 1;
+    // }
     create_file(n);
     srand((unsigned int)time(NULL));
 
