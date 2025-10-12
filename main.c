@@ -103,12 +103,12 @@ int main(int argc, char *argv[]) {
     }
 
     // --- Parent Process (P0) Execution ---
-    int n = 10000;
-    // printf("Enter the number of lines to generate in data.txt: ");
-    // if (scanf("%d", &n) != 1 || n <= 0) {
-    //     printf("Invalid input.\n");
-    //     return 1;
-    // }
+    int n;
+    printf("Enter the number of lines to generate in data.txt: ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Invalid input.\n");
+        return 1;
+    }
     create_file(n);
     srand((unsigned int)time(NULL));
 

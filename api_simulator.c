@@ -5,7 +5,7 @@
 #include <tgmath.h>
 
 // This function is designed to be slow and keep the CPU busy. It simulates a complex, CPU-bound calculation.
-static void perform_heavy_computation(int value, const char* name) {
+static void perform_heavy_computation(int value) {
 
     volatile double result = 1.0;
 
@@ -33,9 +33,7 @@ char* simulate_api_call(int id, int value, const char* name) {
     printf("}\n\n");*/
 
     // CPU intensive function to force the process to be CPU - bound
-    perform_heavy_computation(value, name);
-    // --- END OF PARALLEL WORK ---
-
+    perform_heavy_computation(value);
 
     // JSON string to return
     char* json_string = (char*)malloc(256 * sizeof(char));
